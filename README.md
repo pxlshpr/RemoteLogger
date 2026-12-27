@@ -139,6 +139,12 @@ Multi-threaded (`ThreadingHTTPServer`) with a 128-deep listen backlog so a burst
 log is its own TCP connection — doesn't overflow the socket backlog. Per-line write+flush under a
 lock so concurrent requests never interleave bytes within a line.
 
+It keeps the 64 files used last open and closes the rest, so it can run for months over any number of branches and devices.
+(Until December 2026 it kept every one open. At the 256 a Mac gives a program started by launchd, each new branch's lines
+reached stdout only.) A log that is emptied, deleted or replaced is picked up again at its next line. In a terminal it shows
+each line as it comes; under launchd it doesn't, as they are in the files already (`--echo` shows them anyway). What goes
+wrong is said once a minute at most for each file.
+
 ### Endpoints
 
 | Method / path | Purpose |
